@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* ===== CARD GENERAL ===== */
+    .card {
+        border-radius: 1.8rem;
+        box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+        transition: all 0.4s ease;
+        padding: 0;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 36px rgba(0,0,0,0.2);
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #0a4ca6, #083378);
+        color: #fff;
+        border-top-left-radius: 1.8rem;
+        border-top-right-radius: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 1.75rem;
+        font-weight: 700;
+        padding: 24px 30px;
+        box-shadow: inset 0 -2px 6px rgba(0,0,0,0.12);
+    }
+
+    .card-body {
+        padding: 2.5rem !important;
+    }
+
+    /* ===== FORMULARIO ===== */
+    .form-label {
+        font-weight: 600;
+        font-size: 1.15rem;
+        margin-bottom: 0.9rem;
+        display: block;
+    }
+
+    .form-control {
+        padding: 1.05rem 1.3rem;
+        font-size: 1.08rem;
+        border-radius: 0.9rem;
+        border: 1px solid #ced4da;
+        margin-bottom: 1.8rem;
+        transition: all 0.4s ease;
+    }
+
+    .form-control:focus {
+        border-color: #0a4ca6;
+        box-shadow: 0 0 18px rgba(10,76,166,0.35);
+        transform: scale(1.025);
+    }
+
+    /* ===== BOTÓN GUARDAR ===== */
+    .btn-success {
+        background: linear-gradient(135deg, #28a745, #198754);
+        border: none;
+        font-weight: 700;
+        padding: 0.95rem 1.5rem;
+        font-size: 1.18rem;
+        border-radius: 0.9rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn-success:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.22);
+    }
+
+    /* ===== VISTA PREVIA ===== */
+    #previewCard {
+        border: none;
+        margin-top: 3rem;
+        border-radius: 1.8rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        opacity: 0;
+        transform: translateY(25px);
+        transition: all 0.6s ease;
+    }
+
+    #previewCard.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    #previewHeader {
+        background: linear-gradient(135deg, #0d6efd, #0a4ca6);
+        color: #fff;
+        font-size: 1.18rem;
+        font-weight: 600;
+        border-top-left-radius: 1.8rem;
+        border-top-right-radius: 1.8rem;
+        padding: 18px 26px;
+        box-shadow: inset 0 -2px 6px rgba(0,0,0,0.1);
+    }
+
+    #previewCard .card-body {
+        background: #f8f9fa;
+        padding: 2.2rem;
+        border-bottom-left-radius: 1.8rem;
+        border-bottom-right-radius: 1.8rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card">
+
+        <!-- HEADER -->
+        <div class="card-header">
+            <i class="bi bi-journal-plus fs-2"></i>
+            Agregar Curso
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="card-body">
+            <form method="POST" class="needs-validation" novalidate id="cursoForm">
+
+                <label for="name" class="form-label">
+                    Nombre del curso <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" id="name" name="name"
+                    placeholder="Ingrese el nombre del curso" required>
+                <div class="invalid-feedback fs-6">
+                    Por favor ingresa el nombre del curso.
+                </div>
+
+                <label for="description" class="form-label">Descripción</label>
+                <textarea class="form-control" id="description" name="description"
+                    rows="5" placeholder="Escribe una breve descripción del curso"></textarea>
+
+                <button type="submit" class="btn btn-success w-100 fs-5 mt-3">
+                    <i class="bi bi-save2 me-2"></i> Guardar
+                </button>
+            </form>
+
+            <!-- VISTA PREVIA -->
+            <div class="card mt-4" id="previewCard">
+                <div class="card-header" id="previewHeader">
+                    Vista previa del curso
+                </div>
+                <div class="card-body">
+                    <h2 id="previewName" class="card-title fs-4 fw-bold"></h2>
+                    <p id="previewDescription" class="card-text fs-6"></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+let form = document.getElementById('cursoForm');
+
+form.addEventListener('input', function() {
+    let name = document.getElementById('name').value;
+    let desc = document.getElementById('description').value;
+
+    document.getElementById('previewName').textContent = name || "Nombre del curso";
+    document.getElementById('previewDescription').textContent = desc || "Aquí aparecerá la descripción.";
+
+    document.getElementById('previewCard').classList.add('show');
+});
+
+// PERMITE QUE EL FORMULARIO SE ENVÍE NORMALMENTE 
+form.addEventListener('submit', function() {
+    form.classList.add('was-validated');
+});
+</script>
+
+{% endblock %}

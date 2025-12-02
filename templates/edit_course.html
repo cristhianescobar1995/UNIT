@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Editar Curso</h1>
+<form method="POST">
+    Nombre del curso:<br>
+    <input type="text" name="name" value="{{ course.name }}" required><br><br>
+    Descripción:<br>
+    <textarea name="description">{{ course.description }}</textarea><br><br>
+    <button type="submit">Actualizar</button>
+</form>
+{% endblock %}

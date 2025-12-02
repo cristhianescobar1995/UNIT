@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ======== ESTILOS PERSONALIZADOS ======== -->
+
+<style>
+    .page-title {
+        background: linear-gradient(90deg, #0a4ca6, #083378);
+        color: #fff;
+        padding: 20px 25px;
+        border-radius: 1rem;
+        text-align: center;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+
+    .add-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #28a745, #198754);
+        color: #fff;
+        padding: 0.7rem 1.2rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-bottom: 1.5rem;
+    }
+
+    .add-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        text-decoration: none;
+        color: #fff;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+        padding: 0.85rem 1rem;
+        text-align: left;
+    }
+
+    th {
+        background: linear-gradient(90deg, #0a4ca6, #083378);
+        color: #fff;
+        font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    tr:hover {
+        background: rgba(10,76,166,0.05);
+        transform: translateX(2px);
+        transition: all 0.2s ease;
+    }
+
+</style>
+
+<div class="page-title">
+    <h2 class="fw-bold mb-0">📝 Notas del Docente</h2>
+</div>
+
+<a href="{{ url_for('add_note') }}" class="add-btn">➕ Agregar Nota</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Curso</th>
+            <th>Materia</th>
+            <th>Carrera</th>
+            <th>Nota</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for n in notes %}
+        <tr>
+            <td>{{ n.id }}</td>
+            <td>{{ n.student_name }}</td>
+            <td>{{ n.course }}</td>
+            <td>{{ n.subject }}</td>
+            <td>{{ n.career }}</td>
+            <td>{{ n.grade }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="text-center text-muted">No hay notas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+

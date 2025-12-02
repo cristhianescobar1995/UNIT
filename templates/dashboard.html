@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ---------------- ESTILOS PERSONALIZADOS ---------------- -->
+<style>
+    /* fondo y compatibilidad backdrop */
+    body {
+        background: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=60") no-repeat center center fixed;
+        background-size: cover;
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        font-size: 1.1rem;
+    }
+
+    .overlay {
+        background: rgba(255, 255, 255, 0.88);
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0px 6px 18px rgba(0,0,0,0.25);
+    }
+
+    .dashboard-header {
+        background: #083378;
+        color: white;
+        padding: 28px;
+        border-radius: 10px;
+        text-align: center;
+        margin-bottom: 24px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.18);
+        animation: fadeInDown 0.9s ease;
+    }
+
+    .card {
+        border-radius: 12px;
+        padding: 12px;
+        transition: transform .22s ease, box-shadow .22s ease;
+        animation: zoomIn 0.6s ease;
+        backdrop-filter: blur(3px);
+        background: rgba(255, 255, 255, 0.95);
+        min-width: 260px;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0px 12px 26px rgba(0,0,0,0.20);
+    }
+
+    .icon {
+        font-size: 3rem;
+        margin-bottom: 6px;
+        opacity: 0.95;
+    }
+
+    .stat-number {
+        font-size: 2.6rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .stats-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .stats-row .card {
+        flex: 0 0 50%;
+        max-width: 420px;
+    }
+
+    @media (max-width: 700px) {
+        .stats-row .card { flex: 0 0 75%; }
+    }
+
+    /* ------------------ ESTILOS BIBLIOGRAFÍA ------------------ */
+    .biblio-box {
+        margin-top: 32px;
+        padding: 20px;
+        background: rgba(240, 240, 255, 0.8);
+        border-left: 6px solid #083378;
+        border-radius: 10px;
+        animation: fadeIn 1s ease;
+    }
+
+    .biblio-box h3 {
+        color: #083378;
+        font-weight: 700;
+    }
+</style>
+
+<div class="container mt-4 overlay">
+
+    <!-- ----------- CABECERA INSTITUCIONAL ------------ -->
+    <div class="dashboard-header">
+        <h1>📚 Universidad Nacional Integra Tradicional</h1>
+        <h4 class="mt-1">Bienvenido al Sistema Virtual Académico</h4>
+    </div>
+
+    <!-- ----------------- SOLO DOS CARDS ----------------- -->
+    <div class="stats-row mb-3">
+
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <div class="icon">📘</div>
+                <h5 class="card-title">Total de Cursos</h5>
+                <p class="stat-number text-primary">{{ total_courses|default(0) }}</p>
+            </div>
+        </div>
+
+        <div class="card shadow text-center">
+            <div class="card-body">
+                <div class="icon">🧑‍🎓</div>
+                <h5 class="card-title">Inscripciones</h5>
+                <p class="stat-number text-success">{{ total_enrollments|default(0) }}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ------------------- GRÁFICO ------------------- -->
+    <div class="mt-4">
+        <h3 class="text-center chart-title">Estadísticas Académicas</h3>
+        <div style="max-width:900px;margin:0 auto;">
+            <canvas id="dashboardChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <!-- ------------------- BIBLIOGRAFÍA ------------------- -->
+    <div class="biblio-box mt-5">
+        <h3>Bibliografía Recomendada</h3>
+        <p class="mt-2"><strong>Universidad Nacional Integra Tradicional — Departamento Académico</strong></p>
+        <ul>
+            <li>Ramos, A. (2023). <i>Gestión Académica Integral</i>. Editorial UNIT.</li>
+            <li>Quispe, M. & Lora, D. (2024). <i>Innovación Educativa en Entornos Virtuales</i>. Biblioteca Central UNIT.</li>
+            <li>Terán, L. (2022). <i>Metodologías Modernas para la Formación Universitaria</i>. Ediciones Andes.</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- ----------- Chart.js ------------- -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+{% endblock %}
